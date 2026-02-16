@@ -1,0 +1,814 @@
+<html lang="en" class="dark-mode">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MDT/CAD System</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+</head>
+<body>    <div id="ui-wrapper">
+        <div class="app-container">
+            <!-- ===== SIDEBAR ===== -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo"><img src="FN_logo_bk.png" alt="FN MDT Logo"></div></div>
+                    
+                <nav class="sidebar-nav">
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="dashboard"><i class='bx bxs-dashboard'></i> Dashboard</a></li>
+                        <li>
+                            <button id="open-citizen-search" class="nav-item">
+                                <i class='bx bx-search'></i>
+                                <span>Search</span>
+                            </button>
+                        </li>
+
+                    </ul>
+                    <p class="nav-category">GENERAL</p>
+                    <ul>
+                        <li class="has-submenu">
+                            <a href="#"><i class='bx bxs-briefcase'></i> Cases</a>
+                            <ul class="submenu">
+                                <li><a href="#" class="nav-link" data-page="create-case">Create A Case</a></li>
+                                <li><a href="#" class="nav-link" data-page="cases">Cases</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-submenu">
+                            <a href="#"><i class='bx bxs-briefcase'></i> Reports</a>
+                            <ul class="submenu">
+                                <li><a href="#" class="nav-link" data-page="create-report">Create A Report</a></li>
+                                <li><a href="#" class="nav-link" data-page="reports"><i class='bx bxs-file-doc'></i> Reports</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="#" class="nav-link" data-page="warrants"><i class='bx bx-gavel'></i> Create A Warrant</a></li>
+                        <li><a href="#" class="nav-link" data-page="statement"><i class='bx bx-gavel'></i> Create A Statement</a></li>
+                    </ul>
+                    <p class="nav-category">ADMINISTRATION</p>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="officers"><i class='bx bxs-user-account'></i> Officers</a></li>
+                    </ul>
+                </nav>
+                <div class="sidebar-footer"><p>2025© Development Team of Final</p></div>
+            </aside>
+ <!-- ===== MAIN CONTENT WRAPPER (Contains all pages ) ===== -->
+        <main class="main-content" >
+
+            <!-- ===== PAGE 1: DASHBOARD ===== -->
+            <div id="dashboard-page" class="page">
+                <header class="main-header">
+                    <div class="header-left"></div>
+                    <div class="header-right">
+                        <button class="theme-toggle-btn"><i class='bx bx-sun'></i><i class='bx bx-moon'></i></button>
+                        <div class="user-profile"><span class= "user-profile-name"> </span><span class="user-avatar">FN</span></div>
+                    </div>
+                </header>
+                <div class="content-body">
+                    <div class="dashboard-grid">
+                        <div class="stat-card"><div class="stat-icon"><i class='bx bxs-briefcase'></i></div><h2>0</h2><p>Cases</p></div>
+                        <div class="stat-card"><div class="stat-icon"><i class='bx bxs-file-doc'></i></div><h2>0</h2><p>Reports</p></div>
+                        <div class="stat-card"><div class="stat-icon"><i class='bx bxs-user-account'></i></div><h2>0</h2><p>Police</p></div>
+                        <div class="stat-card"><div class="stat-icon"><i class='bx bxs-user-x'></i></div><h2>0</h2><p>Criminals</p></div>
+                        <div class="list-card large-card">
+                            <h3>Last Warrant</h3>
+                            <table class="data-table">
+                                <thead><tr><th>CID</th><th>Full Name</th><th>Jail</th><th>Fine</th><th>Action</th></tr></thead>
+                                <tbody>
+                                    <tr><td>AJT16373</td><td>Loka Vorhees</td><td>80</td><td>600</td><td><button class="btn-actions">Actions <i class='bx bx-chevron-down'></i></button></td></tr>
+                                    <tr><td>QIQ42897</td><td>Riimoz also</td><td>80</td><td>600</td><td><button class="btn-actions">Actions <i class='bx bx-chevron-down'></i></button></td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="list-card large-card">
+                            <div class="tab-header"><button class="tab-link active">Top Police Officers</button><button class="tab-link">Last Wanted</button></div>
+                            <div class="tab-content">
+                                <table class="data-table">
+                                    <thead><tr><th>Full Name</th><th>Cases</th><th>Full Name</th><th>Reports</th></tr></thead>
+                                    <tbody>
+                                        <tr><td>smithmax</td><td>562</td><td>saqeralhajri</td><td>12</td></tr>
+                                        <tr><td>MAHMOUDALFHMAWY</td><td>528</td><td>Lucas Petrov</td><td>8</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+<!-- ===== PAGE: CITIZEN VIEW ===== -->
+<div id="citizen-view-page" class="page hidden">
+  <header class="main-header">
+    <div class="header-left"></div>
+    <div class="header-right">
+      <button class="theme-toggle-btn">
+        <i class='bx bx-sun'></i><i class='bx bx-moon'></i>
+      </button>
+      <div class="user-profile">
+        <span class="user-profile-name"></span>
+        <span class="user-avatar">FN</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="content-body citizen-view-layout">
+    <!-- top summary row -->
+    <div class="citizen-summary-row">
+      <div class="citizen-summary-card">
+        <div class="citizen-summary-avatar-wrap">
+          <img id="cv-photo" src="FN_logo_bk.png" alt="Profile" class="citizen-summary-avatar">
+        </div>
+        <div class="citizen-summary-main">
+          <div id="cv-fullname" class="cv-name">Full Name</div>
+          <div id="cv-job" class="cv-job">Job / Grade</div>
+          <div class="cv-tags">
+            <span class="cv-tag" id="cv-status-tag">Status: Unknown</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="citizen-summary-stats">
+        <div class="cv-stat-card">
+          <span class="cv-stat-label">Cases</span>
+          <span class="cv-stat-value" id="cv-case-count">0</span>
+        </div>
+        <div class="cv-stat-card">
+          <span class="cv-stat-label">Jail</span>
+          <span class="cv-stat-value" id="cv-jail-total">0</span>
+        </div>
+        <div class="cv-stat-card">
+          <span class="cv-stat-label">Fines</span>
+          <span class="cv-stat-value" id="cv-fine-total">$0</span>
+        </div>
+        <div class="cv-stat-card">
+          <span class="cv-stat-label">Bank</span>
+          <span class="cv-stat-value" id="cv-bank">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- second row: left info, right recent cases -->
+    <div class="citizen-main-row">
+      <div class="citizen-info-column">
+        <div class="cv-section-card">
+          <h3>Identity</h3>
+          <div class="cv-info-grid">
+            <div class="cv-info-item">
+              <span class="cv-info-label">Full Name</span>
+              <span class="cv-info-value" id="cv-info-fullname">-</span>
+            </div>
+            <div class="cv-info-item">
+              <span class="cv-info-label">CID</span>
+              <span class="cv-info-value" id="cv-info-cid">-</span>
+            </div>
+            <div class="cv-info-item">
+              <span class="cv-info-label">Gender</span>
+              <span class="cv-info-value" id="cv-info-gender">-</span>
+            </div>
+            <div class="cv-info-item">
+              <span class="cv-info-label">Birthdate</span>
+              <span class="cv-info-value" id="cv-info-birthdate">-</span>
+            </div>
+            <div class="cv-info-item">
+              <span class="cv-info-label">Fingerprint</span>
+              <span class="cv-info-value" id="cv-info-fingerprint">-</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="cv-section-card">
+          <h3>Employment</h3>
+          <div class="cv-info-grid">
+            <div class="cv-info-item">
+              <span class="cv-info-label">Job</span>
+              <span class="cv-info-value" id="cv-info-job">-</span>
+            </div>
+            <div class="cv-info-item">
+              <span class="cv-info-label">Company</span>
+              <span class="cv-info-value" id="cv-info-company">-</span>
+            </div>
+            <div class="cv-info-item">
+              <span class="cv-info-label">Bank</span>
+              <span class="cv-info-value" id="cv-info-bank">-</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="citizen-cases-column">
+        <div class="cv-section-card">
+          <div class="cv-section-header">
+            <h3>Recent Cases</h3>
+          </div>
+          <table class="data-table" id="cv-recent-cases-table">
+            <thead>
+              <tr>
+                <th>Case ID</th>
+                <th>Police Name</th>
+                <th>Status</th>
+                <th>Title</th>
+                <th>Created</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Filled by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="cv-section-card">
+          <div class="cv-section-header">
+            <h3>Gallery</h3>
+            <button class="btn btn-primary btn-sm" id="cv-add-picture-btn">Add Picture</button>
+          </div>
+          <table class="data-table" id="cv-gallery-table">
+            <thead>
+              <tr>
+                <th>Pic Details</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Filled by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- Officer Profile Modal -->
+<div id="officer-profile-overlay" class="hidden"></div>
+
+<div id="officer-profile-modal" class="hidden">
+    <div class="modal-header">
+        <h2>Officer Profile</h2>
+        <button class="close-modal-btn" id="close-profile-modal-btn">X</button>
+    </div>
+    <form id="officer-profile-form">
+        <div class="form-group">
+
+            <label for="avatar">Avatar URL</label>
+            <input type="text" id="avatar" placeholder="https://example.com/image.png">
+            <!-- <input type="file" id="avatar" accept="image/*"> -->
+        </div>
+
+        <div class="form-group">
+            <label for="description">Officer Description:</label>
+            <textarea id="description" name="description" rows="4" placeholder="Enter Officer Description"></textarea>
+        </div>
+
+        <button type="submit">Save Profile</button>
+    </form>
+</div>
+
+
+            <!-- ===== PAGE 2: CREATE A CASE ===== -->
+            <div id="create-case-page" class="page hidden">
+                <header class="main-header">
+                    <div class="header-left"></div>
+                    <div class="header-right">
+                        <button class="theme-toggle-btn"><i class='bx bx-sun'></i><i class='bx bx-moon'></i></button>
+                        <div class="user-profile"><span class= "user-profile-name"></span><span class="user-avatar">FN</span></div>
+                    </div>
+                </header>
+                <div class="content-body">
+                    <div class="page-header-actions">
+                        <button class="btn btn-primary" id="save-case-btn">Save Changes</button>
+                    </div>
+                    <div class="create-case-grid">
+                        <div class="form-left">
+                            <div class="form-card">
+                                <h3>LSPD</h3>
+                                <div class="lspd-info">
+                                    <div class="lspd-logo">FN</div>
+                                    <p>Here Police Information</p>
+                                </div>
+                            </div>
+                            <div class="form-right">
+                                <h3>Type</h3>
+                                <div class="form-group">
+                                    <select id="case-type"><option>Public</option><option>Private</option></select>
+                                    <small>Set the Case Type.</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-right">
+                            <div class="form-card">
+                                <h3>General</h3>
+                                <div class="form-group">
+                                    <label for="case-name">Case Name</label>
+                                    <input type="text" id="case-name" placeholder="Case name">
+                                    <small>A Case name is required and recommended to be unique.</small>
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <!-- THE FIX: This div will become the editor -->
+                                    <div id="description-editor"></div>
+                                </div>
+                            </div>
+                            <div class="form-card">
+                                <div class="meta-options-header">
+                                    <h3>Meta Options</h3>
+                                    <button class="btn btn-primary add-criminal-btn"><i class='bx bx-plus'></i> Add Criminal</button>
+                                </div>
+                                <table class="data-table">
+                                    <thead><tr><th>CID</th><th>Info</th><th>Status</th><th>Fine</th><th>Jail</th><th>Action</th></tr></thead>
+                                    <tbody><tr><td colspan="6" style="text-align:center; padding: 20px;">No data available in table</td></tr></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Placeholder pages -->
+             <!-- Add Criminal Modal (existing) -->
+    <div id="add-criminal-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Add Criminal</h2>
+                <button class="close-modal-btn"><i class='bx bx-x'></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="search-bar">
+                    <input type="text" id="criminal-search-input" placeholder="Search by CID, Full Name, or DNA...">
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary discard-search-btn">Discard</button>
+                    <button class="btn btn-primary" id="execute-search-btn">Search</button>
+                </div>
+                <div class="search-results" id="criminal-search-results">
+                    <p class="empty-state">No data available in table</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ✅ Citizen Search Modal (NEW) -->
+<div id="citizen-search-modal" class="modal-overlay hidden">
+  <div class="modal-content citizen-search-modal">
+    <div class="modal-header">
+      <h2>Search</h2>
+      <button class="close-modal-btn"><i class='bx bx-x'></i></button>
+    </div>
+
+    <!-- Body: input + results -->
+    <div class="modal-body citizen-search-body">
+      <div class="search-bar">
+        <input type="text" id="citizen-search-input"
+               placeholder="Search by Name, Case ID, or CID...">
+      </div>
+
+<div class="search-results" id="citizen-search-results">
+  <p class="empty-state" id="citizen-search-empty">No citizens yet. Run a search.</p>
+</div>
+
+    </div>
+
+    <!-- Footer: only submit button, bottom-left -->
+    <div class="modal-footer citizen-search-footer">
+      <button class="btn btn-primary" id="execute-citizen-search">Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- CREATE A WARRANT — SEARCH CITIZEN MODAL -->
+<div id="warrant-search-modal" class="modal-overlay hidden">
+  <div class="modal-content citizen-search-modal">
+    <div class="modal-header">
+      <h2>Create A Warrant</h2>
+      <button class="close-modal-btn" onclick="closeWarrantSearchModal()">
+        <i class='bx bx-x'></i>
+      </button>
+    </div>
+
+    <div class="modal-body citizen-search-body">
+      <div class="search-bar">
+        <input type="text" id="warrant-search-input" placeholder="Search by Name, CID, etc...">
+      </div>
+
+      <div class="search-results" id="warrant-search-results">
+        <p class="empty-state">Run a search...</p>
+      </div>
+    </div>
+
+    <div class="modal-footer citizen-search-footer">
+      <button class="btn btn-primary" id="execute-warrant-search">Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- CREATE WARRANT MODAL -->
+<div id="create-warrant-modal" class="modal-overlay hidden">
+  <div class="modal-content warrant-modal">
+    <div class="modal-header">
+      <h2>CREATE A WARRANT</h2>
+      <button class="close-modal-btn" onclick="closeWarrantCreateModal()">
+        <i class='bx bx-x'></i>
+      </button>
+    </div>
+
+    <div class="modal-body warrant-body">
+
+      <!-- Citizen Photo -->
+      <div class="warrant-photo-wrap">
+        <img id="warrant-citizen-photo"
+             class="warrant-photo"
+             src="FN_logo_bk.png"
+             alt="Citizen Photo"
+             onerror="this.src='FN_logo_bk.png';">
+      </div>
+
+      <!-- Full Name + Job -->
+      <div class="warrant-name" id="warrant-citizen-name">Full Name</div>
+      <div class="warrant-job" id="warrant-citizen-job">Job</div>
+
+      <hr class="warrant-divider">
+
+      <!-- Jail + Fine Stats -->
+      <div class="warrant-stats">
+        <div class="warrant-stat">
+          <i class='bx bxs-bank'></i>
+          <div id="warrant-jail">0 Months</div>
+        </div>
+
+        <div class="warrant-stat">
+          <i class='bx bx-dollar'></i>
+          <div id="warrant-fine">$0</div>
+        </div>
+      </div>
+
+      <!-- Reason -->
+      <div class="form-group">
+        <label>Reason for creating an arrest warrant?</label>
+        <input type="text" id="warrant-reason" placeholder="Enter Value">
+      </div>
+
+      <!-- Procedure -->
+      <div class="form-group">
+        <label>What is the procedure after arrest?</label>
+        <input type="text" id="warrant-procedure" placeholder="Enter Value">
+      </div>
+
+      <!-- Case Number -->
+      <div class="form-group">
+        <label>Cases Numbers</label>
+        <div id="warrant-number" class="warrant-number">#00001</div>
+      </div>
+
+      <button class="btn btn-primary" id="create-warrant-btn">Create</button>
+    </div>
+  </div>
+</div>
+
+
+
+            <!-- Cases Page-->
+            <div id="cases-page" class="page hidden">
+    <header class="main-header">
+        <div class="header-left"></div>
+        <div class="header-right">
+            <button class="theme-toggle-btn"><i class='bx bx-sun'></i><i class='bx bx-moon'></i></button>
+            <div class="user-profile"><span class= "user-profile-name"> </span><span class="user-avatar">FN</span></div>
+        </div>
+    </header>
+    <div class="content-body">
+    <h1>Cases List Page</h1>
+    <div class="list-card large-card">
+        <table class="data-table" id="cases-list-table">
+            <thead>
+                <tr>
+                    <th>Case ID</th>
+                    <th>Case Name</th>
+                    <th>Status</th>
+                    <th>Officer</th>
+                    <th>Started</th>
+                    <th>Action</th> <!-- NEW -->
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Filled by JS -->
+            </tbody>
+        </table>
+    </div>
+    </div>
+    </div>
+
+            <div id="reports-page" class="page hidden">
+                <header class="main-header">
+                    <div class="header-left"></div>
+                    <div class="header-right">
+                        <button class="theme-toggle-btn"><i class='bx bx-sun'></i><i class='bx bx-moon'></i></button>
+                        <div class="user-profile"><span class= "user-profile-name"> </span><span class="user-avatar">FN</span></div>
+                    </div>
+                </header>
+                <div class="content-body"><h1>Reports Page</h1></div>
+            </div>
+
+            <!-- ===== PAGE 3: CASE VIEW PAGE ===== -->
+            <div id="case-view-page" class="page hidden">
+                <header class="main-header">
+                    <div class="header-left"></div>
+                    <div class="header-right">
+                        <button class="theme-toggle-btn"><i class='bx bx-sun'></i><i class='bx bx-moon'></i></button>
+                        <div class="user-profile"><span class= "user-profile-name"> </span><span class="user-avatar">FN</span></div>
+                    </div>
+                </header>
+                <div class="content-body">
+                    <div class="case-view-grid">
+                        <div class="case-main-content">
+                            <div class="form-card case-description-card">
+                                <h3 id="case-view-name">Case Name</h2>
+                                <button class="btn btn-primary" id="update-case-btn">Update Case</button>
+                                <h4>Case Description:</h3>
+                                <div id="case-view-description"></div>
+                            </div>
+
+                            <!-- Recent Events -->
+                            <div class="form-card case-events-card">
+                                <div class="meta-options-header">
+                                    <h3>Recent Events</h3>
+                                    <button class="btn btn-primary btn-sm" id="view-all-events-btn" >View All Events</button>
+                                </div>
+                                <div id="case-view-events-list">
+                                    <!-- Events will be populated here -->
+                                </div>
+                            </div>
+
+                            <!-- Criminals -->
+                            <div class="form-card case-criminals-card">
+                                <h3>Criminals</h3>
+                                <div class="criminal-table-controls">
+                                    <label>Show 10</label>
+                                    <input type="text" placeholder="Search:">
+                                </div>
+                                <table class="data-table" id="case-view-criminals-table">
+                                    <thead><tr><th>CID</th><th>Info</th><th>Status</th><th>Fine</th><th>Jail</th><th>Action</th></tr></thead>
+                                    <tbody>
+                                        <!-- Criminals will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Summary Sidebar -->
+                        <div class="case-summary-sidebar">
+                            <div class="form-card summary-card">
+                                <div class="summary-header">
+                                    <div class="lspd-logo">FN</div>
+                                    <div>
+                                        <h3 id="summary-officer-name" class="officer-name">Ali Abdillah</h3>
+                                        <small id="summary-officer-grade" class="text-secondary">Officer III</small>
+                                    </div>
+                                </div>
+                                <hr class="summary-divider">
+                                <h4>Case Details</h4>
+                                <div class="case-details-list">
+                                    <p>Case ID: <span id="summary-case-id">AH6sfcPywl</span></p>
+                                    <p>Started: <span id="summary-case-started">06 Jul 2025, 1:14 pm</span></p>
+                                    <p>Status: <span id="summary-case-status" class="status-active">Active</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="case-actions">
+                    <button id="back-to-cases" class="btn btn-secondary" onclick="showPage('cases')">←</button>
+                </div>
+            </div>
+
+<div id="statement-page" class="page hidden">
+    <!-- Existing header and content -->
+    <header class="main-header">
+        <div class="header-left"></div>
+        <div class="header-right">
+            <button class="theme-toggle-btn"><i class='bx bx-sun'></i><i class='bx bx-moon'></i></button>
+            <div class="user-profile"><span class="user-profile-name"></span><span class="user-avatar">FN</span></div>
+        </div>
+    </header>
+    <div class="content-body">
+
+        <div class="statement-layout">
+
+  <!-- A4 Canvas -->
+   <div class="a4-wrapper">
+  <div class="a4-page" id="a4-canvas">
+    <div class="a4-title-left bold" id="a4-title"></div>
+    <div class="a4-date-right bold" id="a4-date"></div>
+    <div id="a4-header-text">Los Santos Police Department</div>
+    <img id="a4-uploaded-image" />
+
+    <div class="a4-report-title">تقريـــــر</div>
+
+    <div class="a4-paragraph" id="a4-paragraph"></div>
+
+    <div class="a4-sender" id="a4-sender"></div>
+    <div class="a4-receiver" id="a4-receiver"></div>
+  </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="statement-controls">
+    <label>التاريخ</label>
+    <input type="date" id="input-date">
+
+    <label>العنوان</label>
+    <input type="text" id="input-title">
+
+    <label>صورة التقرير</label>
+    <div class="file-box">
+      <input type="file" id="input-image" accept="image/*">
+    </div>
+
+    <label>اسم المرسل</label>
+    <input type="text" id="input-sender">
+
+    <label>اسم المستلم</label>
+    <input type="text" id="input-receiver">
+
+
+    <label>نص التقرير</label>
+    <textarea id="input-paragraph"></textarea>
+    <div class="buttons">
+      <button id="btn-update">Update</button>
+      <button id="btn-export-img">Download</button>
+    </div>
+  </div>
+
+</div>
+    </div>
+</div>
+
+
+            
+            <div id="officers-page" class="page hidden">
+                <header class="main-header">
+                    <div class="header-left"></div>
+                    <div class="header-right">
+                        <button class="theme-toggle-btn"><i class='bx bx-sun'></i><i class='bx bx-moon'></i></button>
+                        <div class="user-profile"><span class= "user-profile-name"> </span><span class="user-avatar">FN</span></div>
+                    </div>
+                </header>
+                <div class="content-body">
+                    <div class="list-card officers-card">
+                    <table class="data-table officers-table">
+                        <thead>
+                            <br>
+                            <br>
+                            <br>
+                        <tr>
+                            <th>User</th>
+                            <th>Role</th>
+                            <th>Cases</th>
+                            <th>Reports</th>
+                            <th>Created at</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+          <!-- sample row -->
+                        <tr>
+                            <td>
+                              <div class="user-cell">
+                                <div class="user-avatar-circle">SM</div>
+                                <span>smithmax</span>
+                              </div>
+                            </td>
+                            <td>Senior Officer</td>
+                            <td>562</td>
+                            <td>0</td>
+                            <td>2024‑03‑06</td>
+                            <td>
+                            <button class="btn-actions">
+                                Actions <i class="bx bx-chevron-down"></i>
+                            </button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+<div id="add-criminal-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>Add Criminal</h2>
+            <button class="close-modal-btn"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="search-bar">
+                <input type="text" id="criminal-search-input" placeholder="Search by CID, Full Name, or DNA...">
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary discard-search-btn">Discard</button>
+                <button class="btn btn-primary" id="execute-search-btn">Search</button>
+            </div>
+            <div class="search-results" id="criminal-search-results">
+                <p class="empty-state">No data available in table</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- New Edit Criminal Modal -->
+<div id="edit-criminal-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="criminal-name-modal"></h2>
+            <button class="close-modal-btn" id="close-edit-modal-btn"><i class='bx bx-x'></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="status-select">Status</label>
+                <select id="status-select" class="form-control">
+                    <!-- Options will be populated by script.js from config.lua -->
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="charges-selected-input">Charges Selected</label>
+                <div id="charges-selected-container" class="charges-selected-container">
+                    <!-- Selected charges will appear here -->
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="charge-search">Enter Charge Name</label>
+                <input type="text" id="charge-search" class="form-control" placeholder="Search for a charge...">
+            </div>
+
+            <div id="charges-list" class="charges-list">
+                <!-- Charge categories and cards will be populated by script.js -->
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="stash-evidence">Enter Stash evidence</label>
+                    <input type="text" id="stash-evidence" class="form-control" value="Undefined">
+                </div>
+                <div class="form-group">
+                    <label for="fine-input">Fine (Recommended: <span id="fine-recommended">0</span>)</label>
+                    <input type="number" id="fine-input" class="form-control" value="0">
+                </div>
+                <div class="form-group discount-group">
+                    <label for="fine-discount-percentage">Discount Percentage For Fine</label>
+                    <input type="number" id="fine-discount-percentage" class="form-control" placeholder="Enter Discount Percentage For">
+                    <button id="apply-fine-discount" class="btn btn-apply">Apply</button>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="picture-of-criminal">Picture Of Criminal</label>
+                    <input type="text" id="picture-of-criminal" class="form-control" value="nopp">
+                </div>
+                <div class="form-group">
+                    <label for="jail-input">Jail (Recommended: <span id="jail-recommended">0</span>)</label>
+                    <input type="number" id="jail-input" class="form-control" value="0">
+                </div>
+                <div class="form-group discount-group">
+                    <label for="jail-discount-percentage">Discount Percentage For Jail</label>
+                    <input type="number" id="jail-discount-percentage" class="form-control" placeholder="Enter Discount Percentage For">
+                    <button id="apply-jail-discount" class="btn btn-apply">Apply</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-close" id="close-edit-modal-footer-btn">Close</button>
+            <button class="btn btn-save">Save Criminal</button>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+<script src="script.js" defer></script>
+
+</body> </html>
